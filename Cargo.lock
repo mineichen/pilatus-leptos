@@ -2491,7 +2491,7 @@ dependencies = [
  "fixed",
  "futures",
  "imask",
- "imbuf",
+ "imbuf 0.4.0",
  "itertools 0.15.0",
  "log",
  "nalgebra",
@@ -2518,19 +2518,22 @@ dependencies = [
 
 [[package]]
 name = "imbuf"
-version = "0.4.0"
+version = "0.3.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "58dda2209dda829d49ab63f099094028e828cafeed79f2395857fa5219bf5691"
 dependencies = [
- "bytemuck",
- "fearless_simd 1.2.0",
+ "image",
  "thiserror 2.0.21",
 ]
 
 [[package]]
-name = "imbuf-image"
-version = "0.1.0"
+name = "imbuf"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ddfb04159916e34a5dee4e8a667a53541f4d2a5fa8f2b261a350ecd54bbae47f"
 dependencies = [
- "image",
- "imbuf",
+ "bytemuck",
+ "fearless_simd 1.2.0",
  "thiserror 2.0.21",
 ]
 
@@ -3917,7 +3920,7 @@ dependencies = [
  "aravis",
  "aravis-sys",
  "futures",
- "imbuf",
+ "imbuf 0.4.0",
  "minfac",
  "pilatus",
  "pilatus-aravis",
@@ -4011,8 +4014,7 @@ dependencies = [
  "chrono",
  "futures",
  "image",
- "imbuf",
- "imbuf-image",
+ "imbuf 0.3.4",
  "minfac",
  "pilatus",
  "pilatus-axum",
@@ -4032,7 +4034,7 @@ dependencies = [
  "approx",
  "bytes",
  "futures",
- "imbuf",
+ "imbuf 0.3.4",
  "pilatus",
  "pilatus-axum",
  "seahash",
@@ -4060,7 +4062,7 @@ dependencies = [
  "gloo-timers",
  "imanot",
  "imask",
- "imbuf",
+ "imbuf 0.4.0",
  "js-sys",
  "leptos",
  "pilatus",
@@ -4085,8 +4087,7 @@ dependencies = [
  "chrono",
  "futures",
  "image",
- "imbuf",
- "imbuf-image",
+ "imbuf 0.3.4",
  "minfac",
  "pilatus",
  "pilatus-axum",
@@ -7296,7 +7297,3 @@ checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
 dependencies = [
  "zune-core",
 ]
-
-[[patch.unused]]
-name = "imbuf-opencv"
-version = "0.1.0"

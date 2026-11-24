@@ -114,11 +114,11 @@ pub fn extract_imanot(
 fn extract_rgb(img: imbuf::DynamicImage) -> anyhow::Result<RgbImage> {
     let first = img.first();
     let image = match (
-        first.primitive_size().get(),
+        first.type_hint(),
         first.pixel_elements().get(),
         img.len(),
     ) {
-        (1, 1, 1) => {
+        ("u8", 1, 1) => {
             let buffer = first.buffer_flat::<u8>()?;
             imbuf::Image::<[u8; 3], 1>::new_arc(
                 buffer.iter().map(|&c| [c; 3]).collect(),
@@ -126,7 +126,7 @@ fn extract_rgb(img: imbuf::DynamicImage) -> anyhow::Result<RgbImage> {
                 first.height(),
             )?
         }
-        (1, 3, 1) => {
+        ("u8", 3, 1) => {
             imbuf::Image::<[u8; 3], 1>::try_from(img).expect("Checked dimensions in match")
         }
         x => return Err(anyhow::anyhow!("Unknown image format {x:?}")),

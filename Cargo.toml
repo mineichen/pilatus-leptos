@@ -109,7 +109,4 @@ imanot.path = "../imanot/imanot"
 
 
 [patch.crates-io]
-imbuf = { path = "../imbuf/imbuf" }
-imbuf-image = { path = "../imbuf/imbuf-image" }
-imbuf-opencv = { path = "../imbuf/imbuf-opencv" }
 # impex.path = "../impex/impex"

@@ -81,10 +81,7 @@ impl ViewerHandle {
             .try_send(Box::new(move |app, ctx| {
                 let data = ImageData::new(
                     ImageId::from("foo"),
-                    ImageLoadOk {
-                        original: imanot::OriginalImage::Rgb8(adjust.clone()),
-                        adjust,
-                    },
+                    ImageLoadOk::new(adjust),
                     masks,
                     history_strategy,
                 );
@@ -166,6 +163,7 @@ impl EframeImageViewer {
                         );
                         ctx_start.set(Some(cc.egui_ctx.clone()));
                         Ok(Box::new(App::new(
+                            &cc.egui_ctx,
                             tools,
                             receiver,
                             change_listener,
@@ -206,6 +204,7 @@ pub struct App {
 impl App {
     #[cfg(target_arch = "wasm32")]
     pub fn new(
+        ctx: &egui::Context,
         tools: Tools,
         receiver: mpsc::Receiver<ChangeItem>,
         change_listener: ChangeListener,
@@ -213,7 +212,7 @@ impl App {
         on_frame: Option<OnFrameCallback>,
     ) -> Self {
         Self {
-            state: imanot::State::new::<imanot::gpu::Glow>(tools),
+            state: imanot::State::new::<imanot::gpu::Glow>(ctx, tools),
             receiver,
             change_listener,
             change_listener_task: None,
@@ -281,7 +280,7 @@ impl eframe::App for App {
                     let image_rect = viewer_result.response.rect;
                     let offset_pos = egui::pos2(image_rect.max.x - 5.0, image_rect.max.y - 5.0);
 
-                    egui::Area::new(egui::Id::new("pixel_coords_overlay"))
+                    egui::Area::new(egui::Id::unique("pixel_coords_overlay"))
                         .fixed_pos(offset_pos)
                         .pivot(egui::Align2::RIGHT_BOTTOM)
                         .order(egui::Order::Foreground)
